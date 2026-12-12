@@ -4,13 +4,11 @@ services:
       context: .
       dockerfile: Dockerfile
     image: homelab-dashboard:latest
-    container_name: homelab-dashboard
     restart: unless-stopped
-
-    ports:
-      # Change the left port to expose on a different host port.
-      # e.g. "80:80" or "8080:80"
-      - "8080:80"
+    # No host port here: Coolify's proxy reaches the container directly (port 80).
+    # For a plain `docker compose up`, docker-compose.override.yml adds port 8080.
+    expose:
+      - "80"
 
     volumes:
       # Mount the config directory so you can edit services.json
